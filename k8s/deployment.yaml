@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ganesh-cicd
+  labels:
+    app: ganesh-cicd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ganesh-cicd
+  template:
+    metadata:
+      labels:
+        app: ganesh-cicd
+    spec:
+      containers:
+        - name: nginx
+          image: ghcr.io/ganesh-sunke/k8s-cicd-project:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
